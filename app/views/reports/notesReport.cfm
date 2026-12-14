@@ -19,6 +19,8 @@
             Daily report &mdash; #dateFormat(reportDateStr, "dddd, mmm d, yyyy")#
         </div>
 
+		<cfif variables.showTimes>#includePartial("codeSummary")#</cfif>
+
         <cfif ArrayLen(taskNoteLines)>
             <cfloop array="#taskNoteLines#" index="t">
                 <!--- Task title, then that task's notes as bullets underneath. Per-note

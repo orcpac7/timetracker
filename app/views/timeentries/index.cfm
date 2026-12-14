@@ -1,5 +1,5 @@
 <cfoutput>
-<h1>Time Tracker</h1>
+<h1>#EncodeForHTML(get("appName"))#</h1>
 
 <cfif IsObject(running)>
     <!--- ===== A timer is running ===== --->
@@ -29,7 +29,7 @@
         <p><small>Started #timeFormat(running.startedAt, "h:mm tt")# (#dateFormat(running.startedAt, "ddd mmm d")#)</small></p>
 
         #startFormTag(controller="timeEntries", action="stop", method="post")#
-            #submitTag(value="⏹ Stop")#
+#submitTag(value="⏹ Stop", accessKey="T")#
         #endFormTag()#
     </div>
 
@@ -66,7 +66,7 @@
                     <label for="notes">Notes <small>(optional)</small></label>
                     <input type="text" name="notes" id="notes" style="width:100%;">
                 </div>
-                #submitTag(value="▶ Start")#
+#submitTag(accessKey = "u", value="▶ Start")#
             #endFormTag()#
         </cfif>
     </div>
@@ -84,6 +84,11 @@
     </div>
 </div>
 
+<p>
+  <button type="button" id="toggleChartsButton" aria-expanded="false" aria-controls="dashboardCharts">Show charts</button>
+</p>
+
+<div id="dashboardCharts" hidden="hidden">
 <div class="chart-card">
     <h3>Hours this week</h3>
     <cfif dashboardWeekMinutes GT 0>
@@ -110,6 +115,7 @@
             <p class="text-muted">No history yet.</p>
         </cfif>
     </div>
+</div>
 </div>
 
 <!--- ===== Recent entries ===== --->
@@ -212,8 +218,7 @@
                                 </div>
                                 <div style="grid-column:1 / -1;display:flex;gap:.5rem;justify-content:space-between;">
                                     <button type="submit" form="delete-form-#recentEntries.id#" onclick="return confirm('Delete this entry? This cannot be undone.');" style="background:##dc3545;color:white;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;">Delete</button>
-                                    <div style="display:flex;gap:.5rem;">
-                                        #submitTag(value="Save")#
+<div style = "display:flex;gap:.5rem;" > #submitTag(value = "Save", accessKey = "s")#
                                         <button type="button" class="edit-entry-cancel" data-entry-id="#recentEntries.id#">Cancel</button>
                                     </div>
                                 </div>
@@ -303,6 +308,7 @@
 
     // Lucee's SerializeJSON() always uppercases struct keys, regardless of how
     // they were declared in CFML -- read LABEL/MINUTES/COLOR, not label/minutes/color.
+function renderCharts() {
     var dailyEl = document.getElementById('weekDailyChart');
     if (dailyEl && weekDaily.length) {
         new Chart(dailyEl, {
@@ -338,6 +344,27 @@
             options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
         });
     }
+}
+
+var chartsPanel = document.getElementById('dashboardCharts');
+var toggleButton = document.getElementById('toggleChartsButton');
+var chartsRendered = false;
+
+toggleButton.addEventListener('click', function () {
+var show = chartsPanel.hidden;
+chartsPanel.hidden = !show;
+toggleButton.textContent = show
+  ? 'Hide charts'
+  : 'Show charts';
+toggleButton.setAttribute(
+  'aria-expanded', show
+  ? 'true'
+  : 'false');
+if (show && !chartsRendered) {
+  renderCharts();
+  chartsRendered = true;
+}
+});
 })();
 </script>
 </cfoutput>

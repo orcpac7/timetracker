@@ -3,8 +3,8 @@
     "lucee":{
         "version":"7.0.0.395"
     },
-    "port": 8080,
-    "shutdownPort": 8087,
+    "port":8080,
+    "shutdownPort":8089,
     "webroot":"./public",
     "openBrowser":"false",
     "jvm":{
@@ -30,6 +30,16 @@
             "/app":"../app",
             "/config":"../config",
             "/tests":"../tests"
+        }
+    },
+    "web":{
+        "webroot":"public//",
+        "host":"0.0.0.0",
+        "rewrites":{
+            "enable":"true"
+        },
+        "http":{
+            "port":"8080"
         }
     }
 }

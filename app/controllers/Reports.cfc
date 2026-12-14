@@ -207,6 +207,26 @@ component extends="Controller" {
                 unnotedMinutes += local.mins;
             }
         }
+
+		variables.codeSummary = buildCodeSummary(groups);
     }
+
+	private array function buildCodeSummary(required array groups) {
+		local.summary = [];
+		for (local.g in arguments.groups) {
+			ArrayAppend(local.summary, {
+				code        = local.g.code.code,
+				description = local.g.code.description,
+				excluded    = local.g.excluded,
+				minutes     = local.g.totalMinutes
+			});
+		}
+		ArraySort(local.summary, function(a, b) {
+			local.aNum = IsNumeric(arguments.a.code) ? arguments.a.code : 2147483647;
+			local.bNum = IsNumeric(arguments.b.code) ? arguments.b.code : 2147483647;
+			return Sgn(local.aNum - local.bNum);
+		});
+		return local.summary;
+	}
 
 }

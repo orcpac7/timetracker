@@ -61,6 +61,8 @@
     </cfif>
 </form>
 
+#includePartial("codeSummary")#
+
 <cfif ArrayLen(groups)>
     <cfloop array="#groups#" index="g">
         <div style="margin-bottom:1.75rem;">

@@ -14,4 +14,10 @@ function formatMinutes(numeric minutes) {
     var mm = m % 60;
     return (h > 0 ? h & "h " : "") & mm & "m";
 }
+
+// Whole minutes as decimal hours to two places, e.g. 90 -> "1.50".
+function formatHours(numeric minutes) {
+	local.m = Max(Int(arguments.minutes), 0);
+	return NumberFormat(local.m / 60, "0.00");
+}
 </cfscript>

@@ -19,6 +19,8 @@
             Daily report &mdash; #dateFormat(reportDateStr, "dddd, mmm d, yyyy")#
         </div>
 
+		<cfif variables.showTimes>#includePartial("codeSummary")#</cfif>
+
         <cfif ArrayLen(groups)>
             <cfloop array="#groups#" index="g">
                 <!--- Project code heading --->

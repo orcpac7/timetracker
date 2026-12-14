@@ -48,5 +48,7 @@
 	*/
 	set(baseUrl="http://localhost:8080");
 
+	set(appName="TimeKeeper");
+
 	// CLI-Appends-Here
 </cfscript>
