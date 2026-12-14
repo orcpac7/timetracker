@@ -1,7 +1,8 @@
 {
     "name":"timetracker",
-    "lucee":{
-        "version":"7.0.0.395"
+    "app":{
+        "cfengine":"lucee@5.4.8.2",
+        "libDirs":"/opt/lib/"
     },
     "port":8080,
     "shutdownPort":8089,
