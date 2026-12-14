@@ -24,6 +24,7 @@ WEB-INF
 # Database files (SQLite databases are created by the server)
 /db/*.sqlite
 /db/*.db
+/db/backups/
 
 # Server state
 settings.json

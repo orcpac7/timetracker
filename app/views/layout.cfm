@@ -29,6 +29,7 @@
 								<li class="nav-item">#linkTo(text="Time Tracker", route="timer", class="nav-link")#</li>
 								<li class="nav-item">#linkTo(text="Project Codes", controller="projectCodes", action="index", class="nav-link")#</li>
 								<li class="nav-item">#linkTo(text="Reports", route="dailyReport", class="nav-link")#</li>
+								<li class="nav-item">#linkTo(text="Data", route="data", class="nav-link")#</li>
 							</cfoutput>
 						</ul>
 					</div>
