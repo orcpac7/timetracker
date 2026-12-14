@@ -6,7 +6,7 @@ component extends="Controller" {
 
     // Dashboard: the running timer (if any), the start form's code list, summary
     // stats/charts, and recent entries within a date range (defaults to the
-    // current week, Sunday–Saturday).
+    // previous week through the current week, Sunday–Saturday).
     function index() {
         running = model("TimeEntry").findOne(where="endedAt IS NULL", order="startedAt DESC");
         projectCodes = model("ProjectCode").findAll(where="active = 1", order="code");
@@ -16,7 +16,7 @@ component extends="Controller" {
 
         local.rawFrom = Trim(params.from ?: "");
         local.rawTo   = Trim(params.to ?: "");
-        fromStr = (Len(local.rawFrom) && IsDate(local.rawFrom)) ? DateFormat(local.rawFrom, "yyyy-mm-dd") : DateFormat(local.week.start, "yyyy-mm-dd");
+        fromStr = (Len(local.rawFrom) && IsDate(local.rawFrom)) ? DateFormat(local.rawFrom, "yyyy-mm-dd") : DateFormat(DateAdd("d", -7, local.week.start), "yyyy-mm-dd");
         toStr   = (Len(local.rawTo)   && IsDate(local.rawTo))   ? DateFormat(local.rawTo,   "yyyy-mm-dd") : DateFormat(local.week.end,   "yyyy-mm-dd");
 
         local.rangeStart = fromStr & " 00:00:00";
